@@ -49,6 +49,7 @@ async function getPopupData() {
 
 async function PopupModalServer() {
   const popupData = await getPopupData();
+  if(!popupData.items || popupData?.items?.length == 0) return;
   return <PopupModal data={popupData} />;
 }
 
