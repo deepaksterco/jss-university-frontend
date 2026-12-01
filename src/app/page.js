@@ -91,6 +91,12 @@ export default async function HomePage() {
       <AboutHomeComponent data={homepageData.sections.about_section} />
       <TestimonialComponent data={homepageData.sections.testimonial_section} />
       <HappingsHomeComponent data={homepageData.sections.happening_section} />
+     <div className="home-marquee-slide">
+      <div className="home-marquee-left">Notification</div>
+      <marquee behavior="scroll" direction="left" scrollamount="5">
+        <a href="https://backoffice.jssuninoida.edu.in/assets/img/pdf_lists/1795099898_6aff0cfa382c9_phd-admission-notification-jan-2027-1.pdf" target="_blank">Ph.D. Admissions Open – January 2027  (Also for Direct PhD AFTER Eight Semesters of a Bachelor's degree program in Engineering)</a>
+      </marquee>
+    </div>
       <div className="fixButtons">
         <Link href={WEB_URL + "upcoming-events"} className="vertical-floating-btn">
           Upcoming Events
