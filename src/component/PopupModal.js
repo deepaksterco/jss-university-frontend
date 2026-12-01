@@ -49,6 +49,10 @@ export default function PopupModal({ data }) {
             <div className="grid popup_grid">
               {data.items.map((item, index) => (
                 <div key={index} className="grid-item">
+                  <Link
+                    href={item?.link}
+                    target="_blank"
+                  >
                   <Image
                     src={item?.image}
                     className="img-fluid"
@@ -58,7 +62,8 @@ export default function PopupModal({ data }) {
                     alt={item?.title}
                     style={{ width: "100%", height: "auto" }}
                   />
-                  <div className="visit_button">
+                  </Link>
+                  {/* <div className="visit_button">
                     <Link
                       className="apply-btn1 CTA_Applynow"
                       href={APPLY_NOW}
@@ -68,7 +73,7 @@ export default function PopupModal({ data }) {
                     >
                       Apply Now
                     </Link>
-                  </div>
+                  </div> */}
                 </div>
               ))}
             </div>
