@@ -12,6 +12,7 @@ import { APPLY_NOW, BASE_URL, WEB_URL } from "@/config/config";
 import PopupModal from "@/component/PopupModal";
 import Link from "next/link";
 import HeaderBottomBanner from "@/component/home-components/HeaderBottomBanner";
+import NotificationMarquee from "@/component/home-components/NotificationMarquee";
 
 const getPageSEOCached = cache(getPageSEO);
 
@@ -94,17 +95,7 @@ export default async function HomePage() {
       <TestimonialComponent data={homepageData.sections.testimonial_section} />
       <HappingsHomeComponent data={homepageData.sections.happening_section} />
       {notifications?.length > 0 && (
-        <div className="home-marquee-slide">
-          <div className="home-marquee-left">Notification</div>
-          <marquee behavior="scroll" direction="left" scrollamount="5">
-            {notifications.map((notification, index) => (
-              <a key={index} href={notification.link} target="_blank">
-                {notification.text}
-              </a>
-            ))}
-            {/* <a href="https://backoffice.jssuninoida.edu.in/assets/img/pdf_lists/1795099898_6aff0cfa382c9_phd-admission-notification-jan-2027-1.pdf" target="_blank">Ph.D. Admissions Open – January 2027  (Also for Direct PhD AFTER Eight Semesters of a Bachelor's degree program in Engineering)</a> */}
-          </marquee>
-        </div>
+        <NotificationMarquee notifications={notifications} />
       )}
       
 
