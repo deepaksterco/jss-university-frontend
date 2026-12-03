@@ -2628,7 +2628,8 @@
    margin-left: 1rem;
 }
 
-.home-marquee-slide marquee a{color:#fff;font-weight:400;}
+.home-marquee-slide marquee a{color:#fff;font-weight:400; margin-right: 3rem; position:relative;}
+.home-marquee-slide marquee a:not(:first-child):before{position:absolute; content:""; width:1px; height: 16px; background:#fff; left:-1.5rem; top: 50%; transform: translateY(-50%);}
 
 
 
