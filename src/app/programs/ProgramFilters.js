@@ -156,7 +156,8 @@ export default function ProgramFilters({
                     )}
                   </div>
 
-                  <div className={styles.programCategoryBox}>
+                    {activeSchoolId && (
+                      <div className={styles.programCategoryBox}>
                     <p>Filter by Departments</p>
                     {isMobile ? (
                       <select
@@ -190,6 +191,9 @@ export default function ProgramFilters({
                       <div>No departments available</div>
                     )}
                   </div>
+                    )}
+
+                  
                 </div>
 
                 <div className={styles.programMainList}>

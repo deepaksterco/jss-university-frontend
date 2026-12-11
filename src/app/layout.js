@@ -69,7 +69,7 @@ export default async function RootLayout({ children }) {
         <link rel="dns-prefetch" href="//www.instagram.com" />
         <link rel="dns-prefetch" href="//api.whatsapp.com" />
 
-
+        <meta name="google-site-verification" content="AveaIXS0Bi0RMaCyMRbhLO1bVJefCZ36Dw6sUdbdp8k" />
 
         <Script id="microsoft-clarity" strategy="lazyOnload" >
           {`
