@@ -26,6 +26,7 @@ export default function FacultyDetailClient({ faculty }) {
   const facultyTeaching = faculty.teaching || [];
   const facultyAwards = faculty.awards || [];
   const facultySocialEngagement = faculty.socialEngagement || [];
+  const facultySections = faculty.faculty_editor || "";
 
   const pageName = currentSlug.replace(/-/g, ' ');
   const titleCase = pageName
@@ -285,7 +286,13 @@ export default function FacultyDetailClient({ faculty }) {
                           member.
                         </p>
                       </div>
-                    )}
+                  )}
+
+                  {facultySections && (
+                    <div className="faculty_editor_sections">
+                      <p dangerouslySetInnerHTML={{__html:facultySections}} />
+                    </div>
+                  )}
 
                   <div className="back_btn">
                     <Link href={`${WEB_URL}faculty`}>Back to Faculties</Link>
