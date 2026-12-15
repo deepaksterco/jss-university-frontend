@@ -6,7 +6,7 @@ import Link from "next/link";
 async function getCourseDetail(id) {
   try {
     const res = await fetch(`${BASE_URL}course/${id}`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 120 },
     });
     if (!res.ok) return null;
     const json = await res.json();

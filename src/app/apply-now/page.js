@@ -7,7 +7,7 @@ export default async function ApplyNowPage() {
 
   try {
     const res = await fetch(`${BASE_URL}school-department-list`, {
-      next: { revalidate: 600 },
+      next: { revalidate: 120 },
     });
 
     if (!res.ok) throw new Error("Failed to fetch schools");

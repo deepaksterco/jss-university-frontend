@@ -8,7 +8,7 @@ async function getFooterData() {
   try {
     const res = await fetch(`${BASE_URL}footer`, {
       
-      next: { revalidate: 3600 },
+      next: { revalidate: 120 },
     });
     if (!res.ok) return null;
     return await res.json();

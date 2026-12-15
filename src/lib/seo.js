@@ -27,7 +27,7 @@ export async function getPageSEO(slug = "/") {
     const apiSlug = pathname === "/" ? "home" : pathname.replace(/^\//, "");
 
     const res = await fetch(`${BASE_URL}seo/${apiSlug}`, {
-      next: { revalidate: 600 }, // was: cache: "no-store"
+      next: { revalidate: 120 }, // was: cache: "no-store"
     });
 
     if (!res.ok) throw new Error("SEO data not found");
