@@ -2605,7 +2605,7 @@
   bottom: 0;
   left: 0; 
    width: 80%;
-  z-index: 9999;
+  z-index: 999;
   background-color: #253d56;
   color: #fff;  
   overflow: hidden;
@@ -2654,7 +2654,7 @@
 
 }
 @media (max-width: 991px) {
-  .home-marquee-slide {width: 100%;margin-left: 0; bottom: 6.3rem;border-bottom: 1px solid #fff; border-radius:0px;}
+  .home-marquee-slide {width: 100%;margin-left: 0; bottom: 6.5rem;border-bottom: 1px solid #fff; border-radius:0px;}
   .inner_page {
     padding: 3rem 0;
   }
@@ -7632,7 +7632,7 @@ height: auto;
   }
 
   .popup-modal .popup-content .grid .grid-item a img {
-    width: 80px !important;
+    /* width: 80px !important; */
     height: auto !important;
     flex-shrink: 0;
     margin-bottom: 1rem;

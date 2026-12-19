@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import Link from "next/link";
@@ -136,12 +136,16 @@ const getYouTubeEmbedUrl = (url) => {
     videoId = match[1];
   }
   return videoId
-    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&mute=1&controls=0&playlist=${videoId}`
+    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&rel=0&enablejsapi=1`
     : url;
 };
 
 export default function HeroSlider({ data, slug, classname='' }) {
   const isMobileViewport = useIsMobileViewport();
+  const swiperRef = useRef(null);
+  const youtubePlayersRef = useRef(new Map());
+  const pendingYouTubeInitRef = useRef([]);
+  const activeSlideIndexRef = useRef(null);
   const pathname = usePathname();
   const pathParts = pathname.split("/");
   const currentPage = pathParts[1];
@@ -162,6 +166,171 @@ export default function HeroSlider({ data, slug, classname='' }) {
         mobile_banner: "/images/home-page/mobile-main-banner.png",
       },
     ];
+
+  const slideHasVideo = (slide) =>
+    isMobileViewport === true
+      ? Boolean(slide?.mobile_video)
+      : Boolean(slide?.video_url || slide?.desktop_video);
+
+  const advanceFromVideo = (slideIndex) => {
+    const swiper = swiperRef.current;
+    if (!swiper) return;
+
+    const activeIndex =
+      typeof swiper.realIndex === "number"
+        ? swiper.realIndex
+        : swiper.activeIndex;
+
+    if (activeIndex === slideIndex) {
+      swiper.slideNext();
+    }
+  };
+
+  const syncSwiperAutoplay = (swiper) => {
+    if (!swiper) return;
+
+    const activeIndex =
+      typeof swiper.realIndex === "number"
+        ? swiper.realIndex
+        : swiper.activeIndex;
+    const activeSlide = bannerData[activeIndex];
+    const hasVideo = slideHasVideo(activeSlide);
+    const slideChanged = activeSlideIndexRef.current !== activeIndex;
+    activeSlideIndexRef.current = activeIndex;
+
+    const activeSlideElement =
+      swiper.slides?.[swiper.activeIndex] ||
+      swiper.el?.querySelector(".swiper-slide-active");
+
+    swiper.el?.querySelectorAll("video").forEach((video) => {
+      const isActiveVideo = activeSlideElement?.contains(video);
+
+      if (isActiveVideo) {
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+
+        const startVideo = () => {
+          if (!activeSlideElement?.contains(video)) return;
+
+          if (slideChanged) {
+            try {
+              video.currentTime = 0;
+            } catch (_) {}
+          }
+
+          video.play().catch(() => {});
+        };
+
+        if (video.readyState >= 1) {
+          startVideo();
+        } else {
+          video.load();
+          video.addEventListener("loadedmetadata", startVideo, { once: true });
+          video.addEventListener("canplay", startVideo, { once: true });
+        }
+      } else {
+        video.pause();
+        try {
+          video.currentTime = 0;
+        } catch (_) {}
+      }
+    });
+
+    if (hasVideo) {
+      swiper.autoplay?.stop();
+
+      const youtubePlayer = youtubePlayersRef.current.get(activeIndex);
+      if (youtubePlayer?.playVideo) {
+        if (slideChanged) {
+          youtubePlayer.seekTo?.(0, true);
+        }
+        youtubePlayer.playVideo();
+      }
+    } else if (swiper.autoplay && !swiper.autoplay.running) {
+      swiper.autoplay.start();
+    }
+
+    youtubePlayersRef.current.forEach((youtubePlayer, slideIndex) => {
+      if (slideIndex !== activeIndex) {
+        youtubePlayer.pauseVideo?.();
+        youtubePlayer.seekTo?.(0, true);
+      }
+    });
+  };
+
+  const initializeYouTubePlayer = (iframe, slideIndex) => {
+    if (!iframe) return;
+
+    if (!window.YT?.Player) {
+      pendingYouTubeInitRef.current.push(() =>
+        initializeYouTubePlayer(iframe, slideIndex),
+      );
+      return;
+    }
+
+    if (youtubePlayersRef.current.has(slideIndex)) return;
+
+    const player = new window.YT.Player(iframe, {
+      events: {
+        onReady: (event) => {
+          youtubePlayersRef.current.set(slideIndex, event.target);
+          event.target.mute();
+
+          if (swiperRef.current?.realIndex === slideIndex) {
+            event.target.seekTo?.(0, true);
+            event.target.playVideo();
+          } else {
+            event.target.pauseVideo?.();
+            event.target.seekTo?.(0, true);
+          }
+        },
+        onStateChange: (event) => {
+          if (event.data === window.YT.PlayerState.ENDED) {
+            advanceFromVideo(slideIndex);
+          }
+        },
+      },
+    });
+
+    youtubePlayersRef.current.set(slideIndex, player);
+  };
+
+  useEffect(() => {
+    if (window.YT?.Player) {
+      pendingYouTubeInitRef.current.splice(0).forEach((initialize) => initialize());
+      return undefined;
+    }
+
+    const existingScript = document.querySelector(
+      'script[src="https://www.youtube.com/iframe_api"]',
+    );
+
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(script);
+    }
+
+    const previousCallback = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previousCallback?.();
+      pendingYouTubeInitRef.current.splice(0).forEach((initialize) => initialize());
+    };
+
+    return () => {
+      window.onYouTubeIframeAPIReady =
+        previousCallback || undefined;
+      youtubePlayersRef.current.forEach((player) => player.destroy?.());
+      youtubePlayersRef.current.clear();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isMobileViewport !== undefined && swiperRef.current) {
+      syncSwiperAutoplay(swiperRef.current);
+    }
+  }, [isMobileViewport]);
 
   return (
     <>
@@ -193,6 +362,16 @@ export default function HeroSlider({ data, slug, classname='' }) {
           delay: 3000,
           disableOnInteraction: false,
         }}
+         onSwiper={(swiper) => {
+           swiperRef.current = swiper;
+           syncSwiperAutoplay(swiper);
+         }}
+         onSlideChange={(swiper) => syncSwiperAutoplay(swiper)}
+         onSlideChangeTransitionEnd={(swiper) => {
+           syncSwiperAutoplay(swiper);
+           window.setTimeout(() => syncSwiperAutoplay(swiper), 100);
+         }}
+         onRealIndexChange={(swiper) => syncSwiperAutoplay(swiper)}
         className={styles.swiperContainer}
       >
         {bannerData.map((slide, index) => {
@@ -242,8 +421,6 @@ export default function HeroSlider({ data, slug, classname='' }) {
                         {slide.desc}
                       </p>
 
-                      {console.log(slide.url)}
-
                       {slide.url && (
                         <Link
                           href={`${slug
@@ -276,11 +453,15 @@ export default function HeroSlider({ data, slug, classname='' }) {
               <div className={styles.bannerRight}>
                 {showDesktopIframe && (
                     <iframe
+                      id={`banner-youtube-${slide.id ?? index}`}
                       src={getYouTubeEmbedUrl(slide.video_url)}
                       title="YouTube video player"
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
+                      onLoad={(event) =>
+                        initializeYouTubePlayer(event.currentTarget, index)
+                      }
                       className={styles.desktopBanner}
                       style={{
                         width: "100%",
@@ -294,9 +475,19 @@ export default function HeroSlider({ data, slug, classname='' }) {
                       poster={slide.desktop_banner}
                       src={slide.desktop_video}
                       autoPlay
-                      loop
                       muted
                       playsInline
+                      onEnded={() => advanceFromVideo(index)}
+                      onLoadedData={(event) => {
+                        if (event.currentTarget.closest(".swiper-slide-active")) {
+                          event.currentTarget.play().catch(() => {});
+                        }
+                      }}
+                      onCanPlay={(event) => {
+                        if (event.currentTarget.closest(".swiper-slide-active")) {
+                          event.currentTarget.play().catch(() => {});
+                        }
+                      }}
                       className={styles.desktopBanner}
                       width={1920}
                       height={810}
@@ -324,9 +515,19 @@ export default function HeroSlider({ data, slug, classname='' }) {
               <video
                 src={slide.mobile_video}
                 autoPlay
-                loop
                 muted
                 playsInline
+                onEnded={() => advanceFromVideo(index)}
+                onLoadedData={(event) => {
+                  if (event.currentTarget.closest(".swiper-slide-active")) {
+                    event.currentTarget.play().catch(() => {});
+                  }
+                }}
+                onCanPlay={(event) => {
+                  if (event.currentTarget.closest(".swiper-slide-active")) {
+                    event.currentTarget.play().catch(() => {});
+                  }
+                }}
                 className={styles.mobileBanner}
                 width={500}
                 height={509}
