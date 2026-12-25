@@ -5,10 +5,7 @@ import Image from "next/image";
 export default function ProgramBox({ data, type }) {
   return (
     <div className={`${styles.cusProgramBox}`}>
-      <Link
-        href={`/programs/${data.slug ?? ""}`}
-        className={`shine-effect ${styles.strechedLink}`}
-      >
+      
         <figure className="">
           <Image
             src={data.image ?? "/images/programs/program-img.webp"}
@@ -40,7 +37,8 @@ export default function ProgramBox({ data, type }) {
                         <i className="bi bi-chevron-right"></i>
                     </span> */}
         </div>
-      </Link>
+      <Link href={`/programs/${data.slug ?? ""}`}
+        className={`shine-effect ${styles.strechedLink} box_common_link`} />
     </div>
   );
 }
