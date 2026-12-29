@@ -107,6 +107,211 @@ export default function EventsGrid({ data }) {
               data-aos-delay="200"
             ></h2>
           </div>
+
+          {/* =============== New Design Happening =========== */}       
+
+
+          {/* Static Happening Cards */}
+
+          <div className="card-wrapper">
+
+             
+            <div className="custom-card">
+              <div className="card-img">
+                <Image
+                  src="https://staging.jssuninoida.edu.in/assets/img/happenings/1786346382_6a797b8e4d530.webp"
+                  alt="National Student Conference"
+                  fill
+
+                />
+              </div>
+              <div className="card-content">
+                <p>2025-09-13</p>
+                <h3>Jss University Noida College of Pharmacy, Anrf-Sponsored Conference</h3>
+
+              </div>
+              <Link href="#" className={styles.full_link}>
+               
+              </Link>
+            </div>
+
+            <div className="custom-card">
+              <div className="card-img">
+                <Image
+                  src="https://staging.jssuninoida.edu.in/assets/img/happenings/1785846042_6a71d91a51271.png"
+                  alt="Jss University Noida College of Pharmacy, Anrf-Sponsored Conference"
+                  fill
+
+                />
+              </div>
+              <div className="card-content">
+                <p>2025-09-13</p>
+                <h3>National Student Conference</h3>
+
+              </div>
+              <Link href="#" className={styles.full_link}>
+               
+              </Link>
+            </div>
+            <div className="custom-card">
+              <div className="card-img">
+                <Image
+                  src="https://staging.jssuninoida.edu.in/assets/img/happenings/1786346382_6a797b8e4d530.webp"
+                  alt="Jss University Noida College of Pharmacy, Anrf-Sponsored Conference"
+                  fill
+
+                />
+              </div>
+              <div className="card-content">
+                <p>2025-09-13</p>
+                <h3>Jss University Noida College of Pharmacy, Anrf-Sponsored Conference</h3>
+
+              </div>
+              <Link href="#" className={styles.full_link}>
+               
+              </Link>
+            </div>
+
+            <div className="custom-card">
+              <div className="card-img">
+                <Image
+                  src="https://staging.jssuninoida.edu.in/assets/img/happenings/1785846042_6a71d91a51271.png"
+                  alt="Academic Excellence"
+                  fill
+
+                />
+              </div>
+              <div className="card-content">
+                <p>2025-09-13</p>
+                <h3>National Student Conference</h3>
+
+              </div>
+              <Link href="#" className={styles.full_link}>
+               
+              </Link>
+            </div>
+            <div className="custom-card">
+              <div className="card-img">
+                <Image
+                  src="https://staging.jssuninoida.edu.in/assets/img/happenings/1786346382_6a797b8e4d530.webp"
+                  alt="Academic Excellence"
+                  fill
+
+                />
+              </div>
+              <div className="card-content">
+                <p>2025-09-13</p>
+                <h3>Jss University Noida College of Pharmacy, Anrf-Sponsored Conference</h3>
+
+              </div>
+              <Link href="#" className={styles.full_link}>
+               
+              </Link>
+            </div>
+            <div className="custom-card">
+              <div className="card-img">
+                <Image
+                  src="https://staging.jssuninoida.edu.in/assets/img/happenings/1785846042_6a71d91a51271.png"
+                  alt="Academic Excellence"
+                  fill
+
+                />
+              </div>
+              <div className="card-content">
+                <p>2025-09-13</p>
+                <h3>National Student Conference</h3>
+
+              </div>
+              <Link href="#" className={styles.full_link}>
+               
+              </Link>
+            </div>
+
+
+          </div>
+          <div className="happening-readmore">
+            <Link href="/happenings">
+              View More 
+            </Link>
+          </div>
+          <style jsx global>{`
+  .homepage_happenings .card-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    margin: 3rem 0;
+  }
+
+  .homepage_happenings .custom-card {
+    background: #fff;
+    border-radius: 1.2rem;
+    overflow: hidden;
+    border: 1px solid #eee;     
+    transition: .3s ease;
+    position: relative;
+  }
+
+  .homepage_happenings .custom-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .homepage_happenings .card-img {
+    position: relative;
+    height: 35rem;
+  }
+
+  // .homepage_happenings .card-img img {
+  //   object-fit: cover;
+  // }
+
+  .homepage_happenings .card-content {
+    padding: 2rem;
+  }
+
+  .homepage_happenings .card-content h3 {
+   font: var(--font-18);
+    color: var(--color-black);
+    letter-spacing: 0;   
+    margin-bottom: 1.4rem;
+    line-height: 1.4;
+  }
+
+  .homepage_happenings .card-content p {
+    font: var(--font-16);
+    color: #333;
+     
+    margin-top: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  
+   .homepage_happenings .happening-readmore{text-align: center; margin-bottom: 3rem;}
+ .homepage_happenings .happening-readmore a{
+background-color: var(--color-100);
+    font: var(--font-16);
+    color: var(--color-4e);
+    font-family: var(--font-notosans);
+    border-radius: 5rem;
+    padding: .9rem 1.2rem;
+    font-weight: 400;
+    margin-top: 1rem;
+    padding: .9rem 1.5rem;
+    display: inline-block;
+          }
+   
+  @media(max-width: 767px) {
+    .homepage_happenings .card-wrapper {
+      grid-template-columns: 1fr;
+    }
+  }
+    
+`}</style>
+
+          {/* New Design Happening */}
+
+
+          {/* =============== New Design Happening End =========== */}
+
           {eventsData.happenings && eventsData.happenings.length > 0 && (
             <div className={styles.grid}>
               <div
@@ -192,7 +397,7 @@ export default function EventsGrid({ data }) {
               </div>
 
               <div className={`${styles.card} ${styles.col_2}`}>
-              <span className={styles.overlay} style={{backgroundColor:"#fff"}}></span>
+                <span className={styles.overlay} style={{ backgroundColor: "#fff" }}></span>
                 {eventsData.happenings[2] && (
                   <div className={`position-relative  ${styles.card_overlay}`}>
                     <Image
@@ -328,8 +533,8 @@ export default function EventsGrid({ data }) {
 
               {/* Event 7 */}
               <div className={`${styles.card} ${styles.col_2}`}>
-                
-              <span className={styles.overlay} style={{backgroundColor:"rgb(0, 72, 154)"}}></span>
+
+                <span className={styles.overlay} style={{ backgroundColor: "rgb(0, 72, 154)" }}></span>
                 {eventsData.happenings[6] && (
                   <>
                     <div className={`position-relative ${styles.card_overlay}`}>
@@ -381,7 +586,7 @@ export default function EventsGrid({ data }) {
                 )}
               </div>
 
-             
+
               <div className={styles.card} style={{ backgroundColor: "#fff" }}>
                 <p
                   className={`${styles.cardTag} ${styles.cardTagDark}`}
