@@ -8,8 +8,11 @@ import Link from "next/link";
 import { WEB_URL } from "@/config/config";
 import "swiper/css";
 import "swiper/css/navigation";
+import 'swiper/css/grid';
 import "swiper/css/pagination";
 import styles from "./happening.module.css";
+import { Grid, Pagination, Autoplay  } from 'swiper/modules';
+
 
 
 export default function EventsGrid({ data }) {
@@ -88,7 +91,9 @@ export default function EventsGrid({ data }) {
         slug: "techtonic-summit-ideas-that-shake-the-future",
       },
     ],
+
   };
+
   const eventsData = data ? data : dummyEventsData;
   return (
     <section className={`${styles.eventSection} homepage_happenings`}>
@@ -108,14 +113,14 @@ export default function EventsGrid({ data }) {
             ></h2>
           </div>
 
-          {/* =============== New Design Happening =========== */}       
+          {/* =============== New Design Happening =========== */}
 
 
           {/* Static Happening Cards */}
 
           <div className="card-wrapper">
 
-             
+
             <div className="custom-card">
               <div className="card-img">
                 <Image
@@ -131,7 +136,7 @@ export default function EventsGrid({ data }) {
 
               </div>
               <Link href="#" className={styles.full_link}>
-               
+
               </Link>
             </div>
 
@@ -150,7 +155,7 @@ export default function EventsGrid({ data }) {
 
               </div>
               <Link href="#" className={styles.full_link}>
-               
+
               </Link>
             </div>
             <div className="custom-card">
@@ -168,7 +173,7 @@ export default function EventsGrid({ data }) {
 
               </div>
               <Link href="#" className={styles.full_link}>
-               
+
               </Link>
             </div>
 
@@ -187,7 +192,7 @@ export default function EventsGrid({ data }) {
 
               </div>
               <Link href="#" className={styles.full_link}>
-               
+
               </Link>
             </div>
             <div className="custom-card">
@@ -205,7 +210,7 @@ export default function EventsGrid({ data }) {
 
               </div>
               <Link href="#" className={styles.full_link}>
-               
+
               </Link>
             </div>
             <div className="custom-card">
@@ -223,7 +228,7 @@ export default function EventsGrid({ data }) {
 
               </div>
               <Link href="#" className={styles.full_link}>
-               
+
               </Link>
             </div>
 
@@ -231,7 +236,7 @@ export default function EventsGrid({ data }) {
           </div>
           <div className="happening-readmore">
             <Link href="/happenings">
-              View More 
+              View More
             </Link>
           </div>
           <style jsx global>{`
@@ -249,34 +254,40 @@ export default function EventsGrid({ data }) {
     border: 1px solid #eee;     
     transition: .3s ease;
     position: relative;
+    height:100%;
   }
+    .homepage_happenings .hpp_crd{background:none; border:none;}
 
-  .homepage_happenings .custom-card:hover {
+  .homepage_happenings .custom-card:hover, .homepage_happenings .hpp_crd:hover {
     transform: translateY(-5px);
   }
 
-  .homepage_happenings .card-img {
+  .homepage_happenings .card-img , .homepage_happenings .hpp_crd .card-img {
     position: relative;
     height: 35rem;
   }
 
-  // .homepage_happenings .card-img img {
-  //   object-fit: cover;
-  // }
+  
 
-  .homepage_happenings .card-content {
+  .homepage_happenings .card-content, .hpp_crd .card-content{
     padding: 2rem;
   }
 
-  .homepage_happenings .card-content h3 {
-   font: var(--font-18);
-    color: var(--color-black);
-    letter-spacing: 0;   
-    margin-bottom: 1.4rem;
-    line-height: 1.4;
-  }
+  .homepage_happenings .card-content h3,
+.hpp_crd .card-content h3 {
+  font: var(--font-18);
+  color: var(--color-black);
+  letter-spacing: 0;
+  margin-bottom: 1.4rem;
+  line-height: 1.4;
 
-  .homepage_happenings .card-content p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+  .homepage_happenings .card-content p, .hpp_crd .card-content p {
     font: var(--font-16);
     color: #333;
      
@@ -298,16 +309,18 @@ background-color: var(--color-100);
     padding: .9rem 1.5rem;
     display: inline-block;
           }
-   
-  @media(max-width: 767px) {
-    .homepage_happenings .card-wrapper {
-      grid-template-columns: 1fr;
-    }
+
+  .hpp_card-wrapper{margin-top:2rem}
+  @media(min-width:991px){
+ 
+  .mobile-reammore,.hpp_card-wrapper{
+   display: none;
+  } 
   }
-    
 `}</style>
 
           {/* New Design Happening */}
+
 
 
           {/* =============== New Design Happening End =========== */}
@@ -635,6 +648,7 @@ background-color: var(--color-100);
             </div>
           )}
         </div>
+
         <div className={styles.mobileView}>
           {eventsData.happenings && eventsData.happenings.length > 0 && (
             <>
@@ -909,6 +923,107 @@ background-color: var(--color-100);
           )}
         </div>
       </div>
+      {/* ============== Mobile View Happening slider Start =============== */}
+
+      <div className="hpp_card-wrapper">
+        <Swiper
+          className="hpp_crd"
+  slidesPerView={1}
+  slidesPerGroup={1}
+  grid={{ rows: 2, fill: "row" }}
+  spaceBetween={30}
+  loop={true}
+  pagination={{ clickable: true }}
+  autoplay={{
+    delay: 3000,                 // har 3 second mein slide
+    disableOnInteraction: false, // swipe/click ke baad bhi chalta rahe
+    pauseOnMouseEnter: true,     // hover par ruk jaye
+  }}
+  speed={800}                    // slide animation ki speed
+  modules={[Grid, Pagination, Autoplay]}
+        >
+          <SwiperSlide>
+            <div className="custom-card">
+              <div className="card-img">
+                <Image
+                  src="https://staging.jssuninoida.edu.in/assets/img/happenings/1786346382_6a797b8e4d530.webp"
+                  alt="National Student Conference"
+                  fill
+                />
+              </div>
+              <div className="card-content">
+                <p>2025-09-13</p>
+                <h3>Jss University Noida College of Pharmacy, Anrf-Sponsored Conference</h3>
+              </div>
+              <Link href="#" className={styles.full_link}></Link>
+            </div>
+          </SwiperSlide>
+
+          <SwiperSlide>
+            <div className="custom-card">
+              <div className="card-img">
+                <Image
+                  src="https://staging.jssuninoida.edu.in/assets/img/happenings/1785846042_6a71d91a51271.png"
+                  alt="National Student Conference"
+                  fill
+                />
+              </div>
+              <div className="card-content">
+                <p>2025-09-13</p>
+                <h3>National Student Conference</h3>
+              </div>
+              <Link href="#" className={styles.full_link}></Link>
+            </div>
+          </SwiperSlide>
+          <SwiperSlide>
+            <div className="custom-card">
+              <div className="card-img">
+                <Image
+                  src="https://staging.jssuninoida.edu.in/assets/img/happenings/1786346382_6a797b8e4d530.webp"
+                  alt="National Student Conference"
+                  fill
+                />
+              </div>
+              <div className="card-content">
+                <p>2025-09-13</p>
+                <h3>Jss University Noida College of Pharmacy, Anrf-Sponsored Conference</h3>
+              </div>
+              <Link href="#" className={styles.full_link}></Link>
+            </div>
+          </SwiperSlide>
+
+          <SwiperSlide>
+            <div className="custom-card">
+              <div className="card-img">
+                <Image
+                  src="https://staging.jssuninoida.edu.in/assets/img/happenings/1785846042_6a71d91a51271.png"
+                  alt="National Student Conference"
+                  fill
+                />
+              </div>
+              <div className="card-content">
+                <p>2025-09-13</p>
+                <h3>National Student Conference</h3>
+              </div>
+              <Link href="#" className={styles.full_link}></Link>
+            </div>
+          </SwiperSlide>
+
+
+
+
+
+        </Swiper>
+      </div>
+      <div className="happening-readmore mobile-reammore">
+        <Link href="/happenings">
+          View More
+        </Link>
+      </div>
+      {/* ============== Mobile View Happening slider End =============== */}
     </section>
   );
 }
+
+
+
