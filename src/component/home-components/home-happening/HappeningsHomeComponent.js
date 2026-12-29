@@ -311,6 +311,12 @@ background-color: var(--color-100);
           }
 
   .hpp_card-wrapper{margin-top:2rem}
+  @media(min-width:991px){
+ 
+  .mobile-reammore,.hpp_card-wrapper{
+   display: none;
+  } 
+  }
 `}</style>
 
           {/* New Design Happening */}
@@ -1009,7 +1015,7 @@ background-color: var(--color-100);
 
         </Swiper>
       </div>
-      <div className="happening-readmore">
+      <div className="happening-readmore mobile-reammore">
         <Link href="/happenings">
           View More
         </Link>
