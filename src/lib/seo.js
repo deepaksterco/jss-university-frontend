@@ -1,4 +1,5 @@
 import { BASE_URL, SEO_URL } from "@/config/config.mjs";
+import { headers } from "next/headers";
 
 const SEO_BASE = (SEO_URL || "").replace(/\/$/, "");
 
@@ -9,19 +10,39 @@ function resolvePathname(slug) {
   return "/";
 }
 
-function normalizeCanonical(canonical, pathname) {
+function normalizeCanonical(canonical, pathname, currentUrl) {
   const path = pathname?.startsWith("/") ? pathname : `/${pathname || ""}`;
   if (!canonical) {
-    return path === "/" ? `${SEO_BASE}/` : `${SEO_BASE}${path}`;
+    return currentUrl || (path === "/" ? `${SEO_BASE}/` : `${SEO_BASE}${path}`);
   }
   if (/^https?:\/\//i.test(canonical)) return canonical;
   const canonicalPath = canonical.startsWith("/") ? canonical : `/${canonical}`;
   return `${SEO_BASE}${canonicalPath}`;
 }
 
-// slug is now REQUIRED — no more silent header-based detection
-export async function getPageSEO(slug = "/") {
-  const pathname = resolvePathname(slug);
+function firstHeaderValue(value) {
+  return value?.split(",")[0]?.trim();
+}
+
+async function getRequestContext() {
+  const headerStore = await headers();
+  const pathname = headerStore.get("x-pathname");
+  const host =
+    firstHeaderValue(headerStore.get("x-forwarded-host")) ||
+    headerStore.get("host");
+  const protocol =
+    firstHeaderValue(headerStore.get("x-forwarded-proto")) ||
+    (process.env.NODE_ENV === "development" ? "http" : "https");
+  const currentUrl = host
+    ? `${protocol}://${host}${pathname || "/"}`
+    : null;
+
+  return { pathname, currentUrl };
+}
+
+export async function getPageSEO(slug) {
+  const requestContext = await getRequestContext();
+  const pathname = resolvePathname(slug ?? requestContext.pathname);
 
   try {
     const apiSlug = pathname === "/" ? "home" : pathname.replace(/^\//, "");
@@ -46,7 +67,11 @@ export async function getPageSEO(slug = "/") {
         },
       },
       alternates: {
-        canonical: normalizeCanonical(data.data.alternates?.canonical, pathname),
+        canonical: normalizeCanonical(
+          data.data.alternates?.canonical,
+          pathname,
+          requestContext.currentUrl
+        ),
       },
       openGraph: {
         title: data.data.openGraph?.title || data.data.title,
@@ -60,7 +85,13 @@ export async function getPageSEO(slug = "/") {
       title: "JSS University",
       description: "JSS University",
       keywords: "JSS University",
-      alternates: { canonical: normalizeCanonical(null, pathname) },
+      alternates: {
+        canonical: normalizeCanonical(
+          null,
+          pathname,
+          requestContext.currentUrl
+        ),
+      },
       robots: { index: true, follow: true },
     };
   }
